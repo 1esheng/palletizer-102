@@ -1,14 +1,19 @@
 # Model gentlepearldroid:palletizer-102:palletizer
 
-Provide a description of the model and any relevant information.
+Packs boxes from the pick-station onto the pallet in a
+configurable pattern.
 
 ## Configuration
-The following attribute template can be used to configure this model:
+
+The following attribute template can be used to configure
+this model:
 
 ```json
 {
-"attribute_1": <float>,
-"attribute_2": <string>
+  "columns": <int>,
+  "rows": <int>,
+  "layers": <int>,
+  "box_height_mm": <float>
 }
 ```
 
@@ -16,32 +21,34 @@ The following attribute template can be used to configure this model:
 
 The following attributes are available for this model:
 
-| Name          | Type   | Inclusion | Description                |
-|---------------|--------|-----------|----------------------------|
-| `attribute_1` | float  | Required  | Description of attribute 1 |
-| `attribute_2` | string | Optional  | Description of attribute 2 |
+| Name | Type | Inclusion | Description |
+| ---- | ---- | --------- | ----------- |
+| `columns` | int | Required | Boxes across the pallet |
+| `rows` | int | Required | Boxes front to back |
+| `layers` | int | Required | Layers to stack |
+| `box_height_mm` | float | Required | Box height, in millimeters |
 
 ### Example Configuration
 
 ```json
 {
-  "attribute_1": 1.0,
-  "attribute_2": "foo"
+  "columns": 2,
+  "rows": 2,
+  "layers": 2,
+  "box_height_mm": 100
 }
 ```
 
 ## DoCommand
 
-If your model implements DoCommand, provide an example payload of each command that is supported and the arguments that can be used. If your model does not implement DoCommand, remove this section.
+If your model implements DoCommand, here is an example payload of each command that is supported:
 
 ### Example DoCommand
 
 ```json
 {
-  "command_name": {
-    "arg1": "foo",
-    "arg2": 1
-  }
+  "command": "pack"
 }
 ```
 
+`pack` fills the pallet in the configured pattern and returns the count placed. `status` reports the palletizer state; `pick` and `place` run one box at a time.
