@@ -2,7 +2,7 @@
   "$schema": "https://dl.viam.dev/module.schema.json",
   "module_id": "gentlepearldroid:palletizer-102",
   "visibility": "private",
-  "url": "",
+  "url": "https://github.com/lesheng/palletizer-102",
   "description": "A generic service that palletizes boxes with a simulated arm and gripper.",
   "markdown_link": "README.md",
   "entrypoint": "dist/main",
